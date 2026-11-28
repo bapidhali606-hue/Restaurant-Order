@@ -1,0 +1,212 @@
+{
+ "note": "Prices are sample values. Edit them here.",
+ "items": [
+  {
+   "id": 1,
+   "cat": "starters",
+   "name": "Paneer Tikka",
+   "desc": "Smoky tandoor-grilled paneer cubes with peppers and mint chutney",
+   "price": 220,
+   "veg": true,
+   "image": "images/paneer-tikka.jpg"
+  },
+  {
+   "id": 2,
+   "cat": "starters",
+   "name": "Hara Bhara Kabab",
+   "desc": "Spinach and green pea patties, crisp outside, soft inside",
+   "price": 180,
+   "veg": true,
+   "image": "images/hara-bhara-kabab.jpg"
+  },
+  {
+   "id": 3,
+   "cat": "starters",
+   "name": "Chicken Tikka",
+   "desc": "Boneless chicken marinated in yogurt and spices, grilled in the tandoor",
+   "price": 260,
+   "veg": false,
+   "image": "images/chicken-tikka.jpg"
+  },
+  {
+   "id": 4,
+   "cat": "starters",
+   "name": "Tandoori Chicken",
+   "desc": "Classic clay-oven chicken with a deep red masala crust",
+   "price": 320,
+   "veg": false,
+   "image": "images/tandoori-chicken.jpg"
+  },
+  {
+   "id": 5,
+   "cat": "starters",
+   "name": "Fish Amritsari",
+   "desc": "Gram-flour battered fish fried golden, Amritsari style",
+   "price": 290,
+   "veg": false,
+   "image": "images/fish-amritsari.jpg"
+  },
+  {
+   "id": 6,
+   "cat": "veg",
+   "name": "Dal Tadka",
+   "desc": "Yellow lentils tempered with garlic, cumin and ghee",
+   "price": 150,
+   "veg": true,
+   "image": "images/dal-tadka.jpg"
+  },
+  {
+   "id": 7,
+   "cat": "veg",
+   "name": "Dal Makhani",
+   "desc": "Slow-cooked black lentils finished with butter and cream",
+   "price": 190,
+   "veg": true,
+   "image": "images/dal-makhani.jpg"
+  },
+  {
+   "id": 8,
+   "cat": "veg",
+   "name": "Paneer Butter Masala",
+   "desc": "Soft paneer in a rich tomato-butter gravy",
+   "price": 240,
+   "veg": true,
+   "image": "images/paneer-butter-masala.jpg"
+  },
+  {
+   "id": 9,
+   "cat": "veg",
+   "name": "Kadhai Paneer",
+   "desc": "Paneer tossed with capsicum in a freshly ground kadhai masala",
+   "price": 240,
+   "veg": true,
+   "image": "images/kadhai-paneer.jpg"
+  },
+  {
+   "id": 10,
+   "cat": "veg",
+   "name": "Palak Paneer",
+   "desc": "Paneer simmered in smooth spinach gravy",
+   "price": 230,
+   "veg": true,
+   "image": "images/palak-paneer.jpg"
+  },
+  {
+   "id": 11,
+   "cat": "veg",
+   "name": "Aloo Gobi",
+   "desc": "Potato and cauliflower dry-cooked with turmeric and cumin",
+   "price": 170,
+   "veg": true,
+   "image": "images/aloo-gobi.jpg"
+  },
+  {
+   "id": 12,
+   "cat": "veg",
+   "name": "Mix Veg",
+   "desc": "Seasonal vegetables in a homestyle masala",
+   "price": 180,
+   "veg": true,
+   "image": "images/mix-veg.jpg"
+  },
+  {
+   "id": 13,
+   "cat": "nonveg",
+   "name": "Butter Chicken",
+   "desc": "Tandoori chicken in a velvety tomato-butter sauce",
+   "price": 320,
+   "veg": false,
+   "image": "images/butter-chicken.jpg"
+  },
+  {
+   "id": 14,
+   "cat": "nonveg",
+   "name": "Chicken Curry",
+   "desc": "Dhaba-style chicken curry with whole spices",
+   "price": 280,
+   "veg": false,
+   "image": "images/chicken-curry.jpg"
+  },
+  {
+   "id": 15,
+   "cat": "nonveg",
+   "name": "Kadhai Chicken",
+   "desc": "Chicken cooked with capsicum and roasted kadhai spices",
+   "price": 300,
+   "veg": false,
+   "image": "images/kadhai-chicken.jpg"
+  },
+  {
+   "id": 16,
+   "cat": "nonveg",
+   "name": "Mutton Rogan Josh",
+   "desc": "Tender mutton in a Kashmiri-style red gravy",
+   "price": 420,
+   "veg": false,
+   "image": "images/mutton-rogan-josh.jpg"
+  },
+  {
+   "id": 17,
+   "cat": "nonveg",
+   "name": "Egg Curry",
+   "desc": "Boiled eggs in a spiced onion-tomato gravy",
+   "price": 190,
+   "veg": false,
+   "image": "images/egg-curry.jpg"
+  },
+  {
+   "id": 18,
+   "cat": "breads",
+   "name": "Roti",
+   "desc": "Fresh whole-wheat tandoori roti",
+   "price": 20,
+   "veg": true,
+   "image": "images/roti.jpg"
+  },
+  {
+   "id": 19,
+   "cat": "breads",
+   "name": "Naan",
+   "desc": "Soft leavened naan brushed with butter",
+   "price": 40,
+   "veg": true,
+   "image": "images/naan.jpg"
+  },
+  {
+   "id": 20,
+   "cat": "rice",
+   "name": "Steamed Rice",
+   "desc": "Fragrant basmati rice",
+   "price": 120,
+   "veg": true,
+   "image": "images/rice.jpg"
+  },
+  {
+   "id": 21,
+   "cat": "rice",
+   "name": "Biryani",
+   "desc": "Layered basmati rice with aromatic spices, served with raita",
+   "price": 280,
+   "veg": false,
+   "image": "images/biryani.jpg"
+  },
+  {
+   "id": 22,
+   "cat": "drinks",
+   "name": "Sweet Lassi",
+   "desc": "Thick chilled yogurt drink",
+   "price": 70,
+   "veg": true,
+   "image": "images/drinks.jpg"
+  },
+  {
+   "id": 23,
+   "cat": "desserts",
+   "name": "Gulab Jamun",
+   "desc": "Warm milk-solid dumplings in cardamom syrup",
+   "price": 80,
+   "veg": true,
+   "image": "images/desserts.jpg"
+  }
+ ]
+}
