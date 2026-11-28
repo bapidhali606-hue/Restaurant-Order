@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAJU DHABA - Tasty Food, Happy Mood</title>
+<link rel="icon" href="static/icons/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+<div id="loader"><img src="images/logo.png" alt="Raju Dhaba logo"><p>Tasty Food, Happy Mood</p><p class="by">BY:- ZX OM FF</p></div>
+
+<header class="top">
+  <div class="brand"><img src="images/logo.png" alt="Raju Dhaba logo"><div><b>👑 RAJU DHABA</b><small data-i="tagline">Tasty Food, Happy Mood</small></div></div>
+  <div class="actions">
+    <span class="chip" id="tableChip"></span>
+    <button class="ib" id="mapBtn" title="Map"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span data-i="map">MAP</span></button>
+    <button class="ib" id="starBtn" title="Rate"><span class="star">⭐</span><span data-i="star">STAR</span></button>
+    <button class="ib" id="setBtn" title="Settings"><svg viewBox="0 0 24 24"><path d="M19.4 13a7.7 7.7 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-1.7-1L15 3.4h-4l-.4 2.6a7 7 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6a7.7 7.7 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7 7 0 0 0 1.7-1l2.4 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg><span data-i="settings">Settings</span></button>
+  </div>
+</header>
+
+<div id="restaurantStatus" class="restaurant-status" role="status" hidden></div>
+<div id="qrGate" class="restaurant-status" role="alert" hidden>📷 Please scan the QR code on your restaurant table to place an order. Ordering is available only through table QR codes.</div>
+<section class="hero">
+  <img src="images/logo.png" class="herologo" alt="">
+  <h1>RAJU DHABA</h1>
+  <p class="tag">✨ <span data-i="tagline">Tasty Food, Happy Mood</span></p>
+  <div id="ratingSummary" class="summary"></div>
+</section>
+
+<nav class="cats" id="cats"><button id="searchBtn" class="sb" aria-label="Search">🔍 <span data-i="search">Search</span></button><input id="q" type="search" hidden><span id="catBtns" class="cb2"></span></nav>
+<main id="menu"></main>
+
+<footer>
+  <img src="images/logo.png" alt="" class="flogo">
+  <p>👑 RAJU DHABA</p><p>✨ Tasty Food, Happy Mood</p><p>⚡ Order Comfrom ✅</p>
+</footer>
+
+<button id="cartFab" class="fab"><span>🛒</span><b id="cartCount">0</b><span id="fabTotal">₹0</span></button>
+
+<aside id="cart" class="drawer" aria-hidden="true">
+  <div class="dh"><h2 data-i="cart">Your Order</h2><button class="x" data-close="cart">✕</button></div>
+  <p class="chip" id="cartTable"></p>
+  <div id="cartItems"></div>
+  <div class="total"><span data-i="total">Total</span><b id="cartTotal">₹0</b></div>
+  <button class="wa" id="waBtn">Order on WhatsApp</button>
+  <button class="ghost" id="clearBtn" data-i="clear">Clear cart</button>
+</aside>
+
+<div class="modal" id="rateModal"><div class="box">
+  <button class="x" data-close="rateModal">✕</button>
+  <h2 data-i="rateTitle">Rate RAJU DHABA</h2>
+  <div class="stars" id="stars"></div>
+  <input id="rvName" maxlength="40" placeholder="Your name (optional)">
+  <textarea id="rvText" maxlength="500" rows="3" placeholder="Write your review"></textarea>
+  <button class="wa" id="rvSend" data-i="submit">Submit review</button>
+  <div id="rvList" class="rvlist"></div>
+</div></div>
+
+<div class="modal" id="setModal"><div class="box">
+  <button class="x" data-close="setModal">✕</button>
+  <h2 data-i="settings">Settings</h2>
+  <label data-i="theme">Theme</label>
+  <div class="themes" id="themes"></div>
+  <label data-i="mode">Mode</label>
+  <div class="seg" id="modeSeg"><button data-mode="light" data-i="light">Light</button><button data-mode="dark" data-i="dark">Dark</button></div>
+  <label data-i="lang">Language</label>
+  <div class="seg" id="langSeg"><button data-lang="en">English</button><button data-lang="hi">हिन्दी</button><button data-lang="bn">বাংলা</button></div>
+</div></div>
+
+<div id="toast"></div>
+<script src="static/js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RAJU DHABA - Owner Panel</title><meta name="robots" content="noindex">
+<style>
+:root{--m:#6e1020;--g:#e8be50;--c:#fbf3e2;--b:#2b1810}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--c);color:var(--b)}
+header{background:var(--m);color:var(--g);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
+header b{font-size:1.05rem}button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:9px 14px;background:var(--m);color:var(--g);font-weight:600}
+button.alt{background:var(--g);color:var(--b)}button.red{background:#b3261e;color:#fff}
+.tabs{display:flex;gap:6px;padding:10px 12px;overflow-x:auto;background:#fff6}.tabs button{background:#fff;color:var(--b);border:1.5px solid var(--m)}.tabs button.on{background:var(--m);color:var(--g)}
+main{max-width:900px;margin:auto;padding:12px}.panel{display:none}.panel.on{display:block}
+.box{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 3px 10px #0002}
+label{display:block;font-weight:600;font-size:.85rem;margin:10px 0 4px}small{color:#7a6454}
+input,select,textarea{width:100%;padding:9px;border:1.5px solid #bda;border-radius:10px;font:inherit;background:#fff;color:var(--b)}
+.item{display:grid;grid-template-columns:110px 1fr;gap:12px}.item img{width:110px;height:84px;object-fit:cover;border-radius:10px;background:#ddd}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.row label{display:inline-flex;gap:6px;align-items:center;margin:0}.row input[type=checkbox]{width:auto}
+#login{max-width:340px;margin:12vh auto;text-align:center}#login input{margin:10px 0}
+#msg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--b);color:var(--g);padding:10px 18px;border-radius:20px;opacity:0;transition:.3s;pointer-events:none;z-index:9;max-width:92%}#msg.show{opacity:1}#msg.bad{background:#b3261e;color:#fff}
+.rv{border-bottom:1px dashed #bbb;padding:8px 0;display:flex;justify-content:space-between;gap:8px}
+@media(max-width:520px){.item{grid-template-columns:1fr}.item img{width:100%;height:150px}}
+</style></head><body>
+<div id="login" class="box"><h2>👑 RAJU DHABA</h2><p>Owner Panel</p><input id="pw" type="password" placeholder="Admin password" autocomplete="current-password"><button id="loginBtn">Log in</button></div>
+<div id="app" hidden>
+<header><b>👑 RAJU DHABA · Owner Panel</b><span><a href="/" target="_blank" style="color:var(--g);margin-right:12px">View site</a><button class="alt" id="out">Log out</button></span></header>
+<div class="tabs" id="tabs"><button data-t="set" class="on">Settings</button><button data-t="menu">Menu & Photos</button><button data-t="qr">Table QR</button><button data-t="html">Website Version</button><button data-t="rev">Reviews</button></div>
+<main>
+<section class="panel on" id="p-set"><div class="box">
+<label>WhatsApp number (with country code, digits only)</label><input id="wa" inputmode="numeric" placeholder="919239481907">
+<label>Google Maps link</label><input id="mu" placeholder="https://maps.app.goo.gl/..."><small>Open your restaurant in Google Maps, tap Share, copy the link and paste here.</small>
+<label>Address (optional, used only if map link is empty)</label><input id="ma">
+<label>Number of tables</label><input id="tb" type="number" min="1" max="200">
+<label style="display:flex;align-items:center;gap:10px;margin-top:16px"><input id="restaurantOpen" type="checkbox" style="width:auto"> Restaurant is OPEN (accept orders)</label><small>Turn this OFF to stop all customer orders immediately.</small>
+<div class="row"><button id="saveSet">Save settings</button></div></div>
+<div class="box"><label>Restaurant logo (JPG / PNG / WEBP)</label><img id="logoPrev" src="/images/logo.png" width="90" alt=""><div class="row"><input type="file" id="logoFile" accept="image/*"></div></div></section>
+
+<section class="panel" id="p-qr"><div class="box"><h3>Table QR Codes — QR-only ordering</h3><p>Print one QR code for each table and place it on that table. Customers must scan the table QR to unlock ordering.</p><button id="loadQR">Generate / Refresh Table QR Codes</button><div id="qrList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:14px"></div></div></section>
+
+<section class="panel" id="p-menu"><div class="row" style="margin:0 0 10px"><button class="alt" id="addItem">+ Add food item</button><button id="saveMenu">Save menu</button></div><div id="items"></div><div class="row"><button id="saveMenu2">Save menu</button></div></section>
+
+<section class="panel" id="p-html"><div class="box"><h3>Upload new website version</h3>
+<p>Choose a complete <b>.html</b> file. The current version is backed up automatically and the new one goes live immediately. For prices, photos, phone and map to keep following this panel, the new page should load <code>/api/menu</code> and <code>/api/config</code> like the current page does.</p>
+<input type="file" id="htmlFile" accept=".html,.htm"><div class="row"><button id="upHtml">Upload and publish</button></div></div>
+<div class="box"><h3>Previous versions</h3><div id="bk"></div></div></section>
+
+<section class="panel" id="p-rev"><div class="box" id="rvList"></div></section>
+</main></div><div id="msg"></div>
+<script>
+const $=s=>document.querySelector(s);let S={cats:[],menu:{items:[]}};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LAB={starters:"Starters",veg:"Veg Mains",nonveg:"Non-Veg Mains",breads:"Breads",rice:"Rice & Biryani",drinks:"Drinks",desserts:"Desserts"};
+function say(m,bad){const e=$("#msg");e.textContent=m;e.className="show"+(bad?" bad":"");clearTimeout(say.t);say.t=setTimeout(()=>e.className="",3000)}
+async function api(url,opt={}){opt.headers={"X-Admin":"1",...(opt.headers||{})};const r=await fetch(url,opt);let d={};try{d=await r.json()}catch(e){}
+ if(r.status===401&&url!=="/admin/api/login"){show(false)}if(!r.ok)throw new Error(d.error||"Something went wrong");return d}
+const J=(m,b)=>({method:m,headers:{"Content-Type":"application/json"},body:JSON.stringify(b)});
+function show(on){$("#login").hidden=on;$("#app").hidden=!on}
+async function load(){try{S=await api("/admin/api/state");show(true);fill()}catch(e){show(false)}}
+function fill(){const c=S.config;$("#wa").value=c.whatsapp;$("#mu").value=c.mapUrl;$("#ma").value=c.mapAddress;$("#tb").value=c.tables;$("#restaurantOpen").checked=c.is_open!==false;drawItems();drawBk()}
+function drawItems(){const it=S.menu.items;$("#items").innerHTML=it.map((i,k)=>`<div class="box item" data-k="${k}">
+<div><img src="/${esc(i.image)}" alt=""><input type="file" accept="image/*" data-up="${k}" style="margin-top:6px;font-size:.75rem"></div>
+<div><input data-f="name" value="${esc(i.name)}" placeholder="Food name"><textarea data-f="desc" rows="2" placeholder="Description" style="margin-top:6px">${esc(i.desc)}</textarea>
+<div class="r2" style="margin-top:6px"><input data-f="price" type="number" min="0" step="1" value="${esc(i.price)}" placeholder="Price ₹"><select data-f="cat">${S.cats.map(c=>`<option value="${c}" ${c===i.cat?"selected":""}>${LAB[c]}</option>`).join("")}</select></div>
+<div class="row"><label><input type="checkbox" data-f="veg" ${i.veg?"checked":""}> Veg</label><button class="red" data-del="${k}">Delete</button></div></div></div>`).join("")}
+$("#items").addEventListener("input",e=>{const f=e.target.dataset.f;if(!f)return;const k=+e.target.closest(".item").dataset.k;S.menu.items[k][f]=f==="veg"?e.target.checked:e.target.value});
+$("#items").addEventListener("change",async e=>{const k=e.target.dataset.up;if(k===undefined)return;const fd=new FormData();fd.append("file",e.target.files[0]);fd.append("kind","food");
+ try{const d=await api("/admin/api/upload",{method:"POST",body:fd});S.menu.items[k].image=d.path;drawItems();say("Photo uploaded. Press Save menu.")}catch(x){say(x.message,1)}});
+$("#items").addEventListener("click",e=>{const k=e.target.dataset.del;if(k===undefined)return;if(confirm("Delete this item?")){S.menu.items.splice(+k,1);drawItems()}});
+$("#addItem").onclick=()=>{S.menu.items.unshift({name:"",desc:"",price:0,cat:"starters",veg:true,image:"images/other-food-images.jpg"});drawItems();scrollTo(0,0)};
+async function saveMenu(){try{const d=await api("/admin/api/menu",J("PUT",{items:S.menu.items}));S.menu=d.menu;drawItems();say("Menu saved ✔")}catch(e){say(e.message,1)}}
+$("#saveMenu").onclick=$("#saveMenu2").onclick=saveMenu;
+$("#saveSet").onclick=async()=>{try{await api("/admin/api/config",J("PUT",{whatsapp:$("#wa").value,mapUrl:$("#mu").value,mapAddress:$("#ma").value,tables:$("#tb").value,is_open:$("#restaurantOpen").checked}));say("Settings saved ✔")}catch(e){say(e.message,1)}};
+$("#logoFile").onchange=async e=>{const fd=new FormData();fd.append("file",e.target.files[0]);fd.append("kind","logo");try{await api("/admin/api/upload",{method:"POST",body:fd});$("#logoPrev").src="/images/logo.png?"+Date.now();say("Logo updated ✔")}catch(x){say(x.message,1)}};
+function drawBk(){$("#bk").innerHTML=S.backups.length?S.backups.map(b=>`<div class="rv"><span>${esc(b)}</span><button class="alt" data-rs="${esc(b)}">Restore</button></div>`).join(""):"<small>No previous versions yet.</small>"}
+$("#bk").onclick=async e=>{const n=e.target.dataset.rs;if(!n||!confirm("Restore this version?"))return;try{const d=await api("/admin/api/restore",J("POST",{name:n}));S.backups=d.backups;drawBk();say("Version restored ✔")}catch(x){say(x.message,1)}};
+$("#upHtml").onclick=async()=>{const f=$("#htmlFile").files[0];if(!f)return say("Choose an HTML file first",1);if(!confirm("Publish this file as the live website?"))return;const fd=new FormData();fd.append("file",f);
+ try{const d=await api("/admin/api/html",{method:"POST",body:fd});S.backups=d.backups;drawBk();say("New version is live ✔")}catch(e){say(e.message,1)}};
+async function loadQR(){try{const d=await api("/admin/api/qrcodes");const cards=await Promise.all(d.items.map(async x=>{const r=await fetch(x.image+"?v="+Date.now(),{credentials:"same-origin",headers:{"X-Admin":"1"}});if(!r.ok)throw new Error("Table "+x.table+" QR image failed (HTTP "+r.status+"). Install dependencies with: pip install -r requirements.txt");const type=r.headers.get("content-type")||"";if(!type.includes("image/png"))throw new Error("QR endpoint did not return PNG. Run: pip install -r requirements.txt");const blob=await r.blob();const url=URL.createObjectURL(blob);return `<div class="box" style="text-align:center"><h3>Table ${x.table}</h3><img src="${url}" alt="Table ${x.table} QR" style="width:170px;max-width:100%;height:auto"><p><a href="${url}" download="raju-dhaba-table-${x.table}.png">Download QR PNG</a></p></div>`}));$("#qrList").innerHTML=cards.join("")}catch(e){$("#qrList").innerHTML='<div class="box" style="color:#b3261e">'+esc(e.message)+'</div>';say(e.message,1)}}
+$("#loadQR").onclick=loadQR;
+async function loadRev(){try{const d=await api("/admin/api/reviews");$("#rvList").innerHTML=d.reviews.length?d.reviews.map(r=>`<div class="rv"><div><b>${esc(r.name)}</b> ${"⭐".repeat(r.rating)}<br>${esc(r.comment)}</div><button class="red" data-rd="${r.id}">Delete</button></div>`).join(""):"<small>No reviews yet.</small>"}catch(e){}}
+$("#rvList").onclick=async e=>{const id=e.target.dataset.rd;if(!id||!confirm("Delete this review?"))return;try{await api("/admin/api/reviews/"+id,{method:"DELETE"});loadRev()}catch(x){say(x.message,1)}};
+$("#tabs").onclick=e=>{const t=e.target.dataset.t;if(!t)return;document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b===e.target));document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.id==="p-"+t));if(t==="rev")loadRev();if(t==="qr")loadQR()};
+$("#loginBtn").onclick=async()=>{try{await api("/admin/api/login",J("POST",{password:$("#pw").value}));$("#pw").value="";load()}catch(e){say(e.message,1)}};
+$("#pw").onkeydown=e=>{if(e.key==="Enter")$("#loginBtn").click()};
+$("#out").onclick=async()=>{await api("/admin/api/logout",J("POST",{}));show(false)};
+load();
+</script></body></html>
