@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>{{ brand.name }} - Admin</title>
+<link rel="icon" id="favicon" href="{{ brand.logo_url }}">
+<link rel="stylesheet" href="/static/css/style.css"><link rel="stylesheet" href="/static/css/admin.css">
+<script src="/static/js/zoom.js"></script>
+</head><body class="admin">
+<div id="loginView" class="login" hidden><div class="box">
+  <div class="brand"><img id="lLogo" src="{{ brand.logo_url }}" alt="" onerror="this.onerror=null;this.src='/static/icons/favicon.svg'"><div><b>👑 {{ brand.name }}</b><small>Owner / Admin</small></div></div>
+  <label>Username</label><input id="lu" value="admin" autocomplete="username">
+  <label>Password</label><input id="lp" type="password" autocomplete="current-password">
+  <button class="nb" id="lb">🔐 Login</button><p id="lerr" class="mini" style="color:var(--bad)"></p>
+</div></div>
+
+<div id="appView" class="shell" hidden>
+  <nav class="side">
+    <div class="brand"><img id="aLogo" src="{{ brand.logo_url }}" alt="" onerror="this.onerror=null;this.src='/static/icons/favicon.svg'"><div><b>👑 <span id="aName">{{ brand.name }}</span></b><small>Admin Panel</small></div></div>
+    <button class="nav on" data-p="dashboard">📊 Dashboard</button>
+    <button class="nav" data-p="brand">🏷️ Brand Settings</button>
+    <button class="nav" data-p="orders">🧾 Orders <span id="badge" class="pill" hidden>0</span></button>
+    <button class="nav" data-p="tables">🪑 Table Management</button>
+    <button class="nav" data-p="qr">📷 Table QR Codes</button>
+    <button class="nav" data-p="menu">🍽️ Menu Management</button>
+    <button class="nav" data-p="photos">📸 Food Photos</button>
+    <button class="nav" data-p="settings">⚙️ Restaurant Settings</button>
+    <button class="nav" data-p="reviews">⭐ Reviews</button>
+    <button class="nav" data-p="appearance">🎨 Website Appearance</button>
+    <button class="nav" data-p="logout" style="color:var(--bad)">🚪 Logout</button>
+    <a class="mini" href="/" target="_blank" style="color:var(--c1);margin-top:.5rem">↗ View customer site</a>
+  </nav>
+  <section class="content" id="view"></section>
+</div>
+
+<div class="zoom"><button class="zbtn" id="zIn">🔍<small>+</small></button><span class="zlbl" id="zoomLbl">100%</span><button class="zbtn out" id="zOut">🔎<small>−</small></button><button class="zbtn reset" id="zReset">↩️</button></div>
+<div id="toast"></div>
+<script src="/static/js/admin.js"></script>
+</body></html>
